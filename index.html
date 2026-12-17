@@ -408,8 +408,15 @@
                     return;
                 }
                 let rawText = await res.text();
-                // 마크다운 이스케이프(\[, \], \~)가 섞여 있어도 자동 정리 후 파싱
-                rawText = rawText.replace(/\\\[/g, '[').replace(/\\\]/g, ']').replace(/\\~/g, '~');
+                // 마크다운 이스케이프(\[, \], \~) 및 문자열 내부 잘못된 제어문자(줄바꿈, 탭 등) 자동 정리
+                rawText = rawText
+                    .replace(/\\\[/g, '[')
+                    .replace(/\\\]/g, ']')
+                    .replace(/\\~/g, '~')
+                    .replace(/[\u0000-\u001F\u007F]/g, (ch) => {
+                        if (ch === '\n' || ch === '\r' || ch === '\t') return ' ';
+                        return '';
+                    });
                 const parsed = JSON.parse(rawText);
                 const items = Array.isArray(parsed) ? parsed : [parsed];
                 const existingIds = new Set(getAllQuestions().map(q => q.id));
