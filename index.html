@@ -395,7 +395,48 @@
             updateWrongBadge();
             startTimer();
             renderCurrentTab();
+            // 같은 폴더(깃허브)에 있는 통합 JSON 자동 불러오기 시도
+            autoLoadIntegratedJson();
         };
+
+        // 깃허브 등에 함께 업로드된 all_2017_2026.json 자동 로드
+        async function autoLoadIntegratedJson() {
+            try {
+                const res = await fetch('./all_2017_2026.json', { cache: 'no-cache' });
+                if (!res.ok) return;
+                const parsed = await res.json();
+                const items = Array.isArray(parsed) ? parsed : [parsed];
+                const existingIds = new Set(getAllQuestions().map(q => q.id));
+                let addedCount = 0;
+
+                items.forEach((item, idx) => {
+                    if (!item || !item.question || !item.answer) return;
+                    const newId = item.id || `auto_${idx}`;
+                    if (!existingIds.has(newId)) {
+                        state.customQuestions.push({
+                            id: newId,
+                            year: item.year || '기출문제',
+                            category: item.category || '법령·지정수량',
+                            question: item.question,
+                            answer: item.answer,
+                            explanation: item.explanation || '',
+                            keywords: Array.isArray(item.keywords) ? item.keywords : []
+                        });
+                        existingIds.add(newId);
+                        addedCount++;
+                    }
+                });
+
+                if (addedCount > 0) {
+                    saveState();
+                    buildQuizList();
+                    renderCurrentTab();
+                    showToast(`기출문제 ${addedCount}문제를 자동으로 불러왔습니다!`);
+                }
+            } catch (err) {
+                // 로컬(file://) 환경이거나 파일이 없을 때는 조용히 무시
+            }
+        }
 
         // --- 잠금 화면 제어 로직 ---
         function checkLockStatus() {
