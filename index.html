@@ -402,9 +402,15 @@
         // 깃허브 등에 함께 업로드된 all_2017_2026.json 자동 로드
         async function autoLoadIntegratedJson() {
             try {
-                const res = await fetch('./all_2017_2026.json', { cache: 'no-cache' });
-                if (!res.ok) return;
-                const parsed = await res.json();
+                const res = await fetch('./all_2017_2026.json?v=' + Date.now(), { cache: 'no-cache' });
+                if (!res.ok) {
+                    showToast(`JSON 파일을 찾지 못했습니다 (상태코드: ${res.status})`);
+                    return;
+                }
+                let rawText = await res.text();
+                // 마크다운 이스케이프(\[, \], \~)가 섞여 있어도 자동 정리 후 파싱
+                rawText = rawText.replace(/\\\[/g, '[').replace(/\\\]/g, ']').replace(/\\~/g, '~');
+                const parsed = JSON.parse(rawText);
                 const items = Array.isArray(parsed) ? parsed : [parsed];
                 const existingIds = new Set(getAllQuestions().map(q => q.id));
                 let addedCount = 0;
@@ -434,7 +440,7 @@
                     showToast(`기출문제 ${addedCount}문제를 자동으로 불러왔습니다!`);
                 }
             } catch (err) {
-                // 로컬(file://) 환경이거나 파일이 없을 때는 조용히 무시
+                showToast(`자동 로드 실패: ${err.message}`);
             }
         }
 
