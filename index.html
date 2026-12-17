@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>위험물산업기사 실기 마스터 (2016~2026)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 모바일 앱 느낌의 스크롤바 숨김 및 터치 최적화 */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 토글 스위치 애니메이션 */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #2563eb;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #2563eb;
+        }
+        /* 부드러운 전환 효과 */
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex justify-center transition-colors duration-200">
+
+    <!-- 모바일 앱 컨테이너 (PC에서도 모바일 비율로 중앙 정렬) -->
+    <div id="app-shell" class="w-full max-w-md bg-white dark:bg-slate-950 min-h-screen flex flex-col shadow-2xl relative overflow-hidden">
+
+        <!-- PIN 잠금 오버레이 화면 -->
+        <div id="lock-screen" class="hidden fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-white">
+            <div class="w-full max-w-xs flex flex-col items-center text-center space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-2xl shadow-lg">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold">개인 학습 앱 잠금</h2>
+                    <p id="lock-subtitle" class="text-xs text-slate-400 mt-1">비밀번호 4자리를 입력하세요 (초기값: 1234)</p>
+                </div>
+
+                <!-- PIN 점 표시기 -->
+                <div id="pin-dots" class="flex gap-4 my-2">
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all"></span>
+                </div>
+
+                <!-- 숫자 키패드 -->
+                <div class="grid grid-cols-3 gap-3 w-full pt-2">
+                    <button onclick="pressPin('1')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">1</button>
+                    <button onclick="pressPin('2')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">2</button>
+                    <button onclick="pressPin('3')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">3</button>
+                    <button onclick="pressPin('4')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">4</button>
+                    <button onclick="pressPin('5')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">5</button>
+                    <button onclick="pressPin('6')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">6</button>
+                    <button onclick="pressPin('7')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">7</button>
+                    <button onclick="pressPin('8')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">8</button>
+                    <button onclick="pressPin('9')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">9</button>
+                    <button onclick="clearPin()" class="h-14 rounded-2xl bg-slate-800/40 text-xs font-semibold text-slate-400 active:scale-95 transition-all">초기화</button>
+                    <button onclick="pressPin('0')" class="h-14 rounded-2xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-xl font-bold transition-all">0</button>
+                    <button onclick="deletePin()" class="h-14 rounded-2xl bg-slate-800/40 text-slate-300 active:scale-95 transition-all"><i class="fa-solid fa-delete-left"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 비밀번호 변경 모달 -->
+        <div id="pin-change-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 w-full max-w-xs shadow-2xl fade-in space-y-4">
+                <h3 class="text-base font-bold">새 비밀번호 설정</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">사용할 4자리 숫자를 입력하세요.</p>
+                <input id="new-pin-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="••••" class="w-full text-center tracking-[0.6em] text-2xl font-bold py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="flex gap-2">
+                    <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">취소</button>
+                    <button onclick="saveNewPin()" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">저장</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 상단 헤더 -->
+        <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-amber-500 flex items-center justify-center text-white shadow-sm">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold leading-tight">위험물산업기사 실기</h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">2016~2026 최신 기출·핵심</p>
+                </div>
+            </div>
+            <!-- 타이머 표시 영역 -->
+            <div id="timer-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold text-slate-700 dark:text-slate-200">
+                <i class="fa-regular fa-clock text-amber-500"></i>
+                <span id="timer-display">00:00</span>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-24 px-4 pt-4">
+            <!-- 동적 뷰가 여기에 렌더링됩니다 -->
+        </main>
+
+        <!-- 하단 네비게이션 탭 바 (실제 모바일 앱 UI) -->
+        <nav class="fixed bottom-0 w-full max-w-md bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex justify-around items-center z-30">
+            <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-blue-600 dark:text-blue-400 transition-colors w-1/4">
+                <i class="fa-solid fa-pen-to-square text-lg"></i>
+                <span class="text-[11px] font-semibold">문제풀기</span>
+            </button>
+            <button onclick="switchTab('wrong')" id="nav-wrong" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-slate-400 dark:text-slate-500 transition-colors w-1/4 relative">
+                <i class="fa-solid fa-bookmark text-lg"></i>
+                <span class="text-[11px] font-semibold">오답노트</span>
+                <span id="wrong-badge" class="hidden absolute top-1 right-4 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+            </button>
+            <button onclick="switchTab('stats')" id="nav-stats" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-slate-400 dark:text-slate-500 transition-colors w-1/4">
+                <i class="fa-solid fa-chart-pie text-lg"></i>
+                <span class="text-[11px] font-semibold">학습통계</span>
+            </button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-slate-400 dark:text-slate-500 transition-colors w-1/4">
+                <i class="fa-solid fa-sliders text-lg"></i>
+                <span class="text-[11px] font-semibold">세부설정</span>
+            </button>
+        </nav>
+
+        <!-- 커스텀 토스트 메시지 (alert 대체) -->
+        <div id="toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 rounded-full text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
+            메시지
+        </div>
+
+        <!-- 커스텀 모달 확인창 (confirm 대체) -->
+        <div id="confirm-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 w-full max-w-xs shadow-2xl fade-in">
+                <h3 id="modal-title" class="text-base font-bold mb-2">확인</h3>
+                <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-400 mb-5">정말 진행하시겠습니까?</p>
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">취소</button>
+                    <button id="modal-confirm-btn" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-semibold">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. 위험물산업기사 실기 기출 및 핵심 예상 문제 데이터 (~2026 출제기준 반영) ---
+        const QUESTION_BANK = [
+            {
+                id: 'q1',
+                year: '2026 1회 예상/핵심',
+                category: '법령·지정수량',
+                question: '위험물안전관리법령상 제4류 위험물 중 「아세톤」과 「에틸알코올」의 지정수량을 각각 쓰시오. (단, 단위 포함)',
+                answer: '아세톤: 400L, 에틸알코올: 400L',
+                explanation: '아세톤은 제1석유류(수용성)로 지정수량이 400L이며, 에틸알코올은 알코올류(탄소수 1~3개 포화 1가 알코올)로 지정수량이 400L입니다. (참고: 제1석유류 비수용성은 200L)',
+                keywords: ['400L', '제1석유류', '알코올류']
+            },
+            {
+                id: 'q2',
+                year: '2025 3회 기출복원',
+                category: '화학반응식',
+                question: '제3류 위험물인 「탄화칼슘(카바이드)」이 물과 반응하여 발생하는 가연성 가스의 이름과 완전 화학반응식을 쓰시오.',
+                answer: '아세틸렌(C2H2) / CaC2 + 2H2O → Ca(OH)2 + C2H2↑',
+                explanation: '탄화칼슘(CaC2)은 금수성 물질로 물과 격렬히 반응하여 수산화칼슘(소석회)과 아세틸렌 가스를 발생시킵니다. 아세틸렌은 공기 중 폭발범위가 2.5~81%로 매우 넓어 위험합니다.',
+                keywords: ['CaC2', 'C2H2', '아세틸렌']
+            },
+            {
+                id: 'q3',
+                year: '2025 2회 기출복원',
+                category: '성질·소화방법',
+                question: '제1류 위험물인 「과산화나트륨(Na2O2)」의 화재 시 주수소화를 할 수 없는 이유를 화학반응식과 함께 설명하고, 적응 소화약제를 2가지 쓰시오.',
+                answer: '물과 반응하여 산소(O2)를 발생시켜 연소를 돕기 때문 (2Na2O2 + 2H2O → 4NaOH + O2↑) / 적응 소화약제: 마른모래, 팽창질석, 팽창진주암 등',
+                explanation: '과산화나트륨은 알칼리금속의 과산화물(지정수량 50kg)로 물과 반응 시 다량의 열과 산소 가스를 발생시키므로 질식·피복 소화(건조사, 팽창질석, 탄산수소염류 분말 등)를 해야 합니다.',
+                keywords: ['산소', 'O2', '마른모래', '팽창질석']
+            },
+            {
+                id: 'q4',
+                year: '2024 3회 기출복원',
+                category: '법령·지정수량',
+                question: '동일한 옥내저장소에 「과염소산칼륨 150kg」, 「질산칼륨 600kg」, 「유황 500kg」을 저장하고 있다. 지정수량의 배수는 총 몇 배인가?',
+                answer: '10배',
+                explanation: '과염소산칼륨(제1류, 50kg): 150/50 = 3배\n질산칼륨(제1류, 300kg): 600/300 = 2배\n유황(제2류, 100kg): 500/100 = 5배\n총 배수 = 3 + 2 + 5 = 10배',
+                keywords: ['10배', '50kg', '300kg', '100kg']
+            },
+            {
+                id: 'q5',
+                year: '2024 1회 기출복원',
+                category: '성질·소화방법',
+                question: '제5류 위험물인 「니트로글리세린」의 분해 폭발 시 특징과 저장·취급 시 주의사항 2가지를 쓰시오.',
+                answer: '자기반응성 물질로 가열·충격·마찰에 의해 폭발하며 산소 없이도 연소함. / 주의사항: 동결 방지(어는점 약 13℃), 충격 및 마찰 금지, 직사광선 차단.',
+                explanation: '니트로글리세린은 질산에스테르류(지정수량 10kg)로 충격에 매우 민감합니다. 특히 동결(응고)되면 융해 시 마찰·충격에 의한 폭발 위험이 급증하므로 온도 유지가 필수입니다.',
+                keywords: ['충격', '동결', '질산에스테르']
+            },
+            {
+                id: 'q6',
+                year: '2023 3회 기출복원',
+                category: '화학반응식',
+                question: '「과망간산칼륨(KMnO4)」이 열분해될 때 생성되는 산소(O2)의 반응식을 쓰고, 이 물질이 속하는 유별과 지정수량을 쓰시오.',
+                answer: '2KMnO4 → K2MnO4 + MnO2 + O2↑ / 제1류 위험물, 1,000kg',
+                explanation: '과망간산칼륨은 제1류 위험물 중 과망간산염류로 지정수량은 1,000kg입니다. 가열 시 망간산칼륨, 이산화망간, 산소로 분해됩니다.',
+                keywords: ['KMnO4', '1000kg', '제1류']
+            },
+            {
+                id: 'q7',
+                year: '2023 2회 기출복원',
+                category: '성질·소화방법',
+                question: '제3류 위험물 중 「황린(P4)」의 저장 시 보호액으로 사용하는 물질과 그 이유를 쓰시오.',
+                answer: '보호액: 물(H2O, pH 약알칼리성 또는 중성) / 이유: 공기 중 자연발화 방지(발화점 약 34℃)',
+                explanation: '황린은 지정수량 20kg의 자연발화성 물질(금수성 아님)로, 공기 중 산소와 접촉하면 자연발화하므로 물속(약 20℃ 이하)에 저장합니다. (참고: 나트륨·칼륨은 석유/등유 속에 저장)',
+                keywords: ['물', '자연발화', '34℃']
+            },
+            {
+                id: 'q8',
+                year: '2022 2회 기출복원',
+                category: '법령·지정수량',
+                question: '제6류 위험물(산화성 액체)에 속하는 물질 3가지와 제6류 위험물의 공통 지정수량을 쓰시오.',
+                answer: '과염소산, 과산화수소, 질산 / 공통 지정수량: 300kg',
+                explanation: '제6류 위험물은 과염소산, 과산화수소(36wt% 이상), 질산(비중 1.49 이상), 할로겐간화합물이 있으며 지정수량은 모두 300kg입니다.',
+                keywords: ['과염소산', '과산화수소', '질산', '300kg']
+            },
+            {
+                id: 'q9',
+                year: '2026 2회 예상/핵심',
+                category: '성질·소화방법',
+                question: '위험물 제조소등에 설치하는 「제4류 위험물」 화재 시 이산화탄소 소화약제를 사용할 때, 인명 안전 및 소화 원리(효과)를 쓰시오.',
+                answer: '질식소화 및 냉각소화 효과 / 밀폐공간 방출 시 산소농도 저하로 인한 질식 위험이 있으므로 방호구역 내 인원 대피 확인 필수',
+                explanation: '이산화탄소(CO2)는 불연성 가스로 공기보다 무거워 산소 농도를 낮추는 질식효과가 주이며, 기화 시 냉각효과도 부수적으로 나타납니다.',
+                keywords: ['질식', '냉각', '산소']
+            },
+            {
+                id: 'q10',
+                year: '2021 3회 기출복원',
+                category: '화학반응식',
+                question: '「이황화탄소(CS2)」의 완전 연소 반응식을 쓰시오.',
+                answer: 'CS2 + 3O2 → CO2 + 2SO2',
+                explanation: '이황화탄소는 제4류 특수인화물(지정수량 50L)로 발화점이 약 90~100℃로 매우 낮고, 연소 시 유독한 이산화황(SO2) 가스를 발생시킵니다. 저장 시 물속에 보관합니다.',
+                keywords: ['CS2', 'CO2', 'SO2']
+            },
+            {
+                id: 'q11',
+                year: '2020 4회 기출복원',
+                category: '성질·소화방법',
+                question: '제4류 위험물 중 「아세트알데히드」의 증기비중(공기=1)과 물에 대한 용해성을 쓰고, 저장 시 불활성 가스(질소 등)를 봉입하는 이유를 쓰시오.',
+                answer: '증기비중: 약 1.52 (공기보다 무거움) / 용해성: 물에 잘 녹음(수용성) / 이유: 공기 중 산소와 접촉하여 과산화물을 생성하거나 산화되어 아세트산으로 변질되는 것을 방지하기 위함.',
+                explanation: '아세트알데히드는 특수인화물(지정수량 50L)로 끓는점이 약 20.2℃로 매우 낮습니다. 구리·은·마그네슘과 반응하여 폭발성 물질을 생성하므로 용기 재질에 주의해야 합니다.',
+                keywords: ['1.52', '수용성', '산화방지', '과산화물']
+            },
+            {
+                id: 'q12',
+                year: '2020 1·2회 통합',
+                category: '화학반응식',
+                question: '제3류 위험물 「나트륨(Na)」이 물과 격렬히 반응하여 발생하는 가스의 이름과 화학반응식을 쓰시오.',
+                answer: '수소(H2) / 2Na + 2H2O → 2NaOH + H2↑',
+                explanation: '알칼리금속(나트륨, 칼륨 등)은 물과 반응하여 수산화물과 가연성 수소 가스를 발생시키며 발열합니다. 보호액으로 석유, 등유, 유동파라핀 등을 사용합니다.',
+                keywords: ['Na', 'H2', '수소']
+            },
+            {
+                id: 'q13',
+                year: '2019 3회 기출복원',
+                category: '법령·지정수량',
+                question: '위험물안전관리법령상 「제4류 위험물」 중 지정수량이 가장 작은 품명과 지정수량이 가장 큰 품명을 각각 쓰시오. (단, 동식물유류 기준 포함)',
+                answer: '가장 작은 품명: 특수인화물 (50L) / 가장 큰 품명: 동식물유류 (10,000L)',
+                explanation: '제4류 지정수량 순서: 특수인화물(50L) → 제1석유류(비200/수400) → 알코올류(400) → 제2석유류(비1000/수2000) → 제3석유류(비2000/수4000) → 제4석유류(6000) → 동식물유류(10,000L)',
+                keywords: ['특수인화물', '50L', '동식물유류', '10000L']
+            },
+            {
+                id: 'q14',
+                year: '2019 1회 기출복원',
+                category: '화학반응식',
+                question: '제6류 위험물 「과산화수소(H2O2)」가 분해되어 산소를 발생시키는 반응식을 쓰시오.',
+                answer: '2H2O2 → 2H2O + O2↑',
+                explanation: '과산화수소(지정수량 300kg)는 36wt% 이상인 것이 위험물에 해당하며, 분해 방지를 위해 안정제(요산, 인산, 아세트아닐리드 등)를 첨가하고 직사광선을 피한 어두운 곳에 보관합니다.',
+                keywords: ['H2O2', 'O2', '안정제']
+            },
+            {
+                id: 'q15',
+                year: '2018 3회 기출복원',
+                category: '성질·소화방법',
+                question: '제1류 위험물인 「염소산칼륨(KClO3)」의 성상과 화재 시 적응 소화방법을 쓰시오.',
+                answer: '무색 결정 또는 백색 분말의 산화성 고체(조해성 없음) / 주수소화(다량의 물에 의한 냉각소화)',
+                explanation: '염소산칼륨(지정수량 50kg)은 알칼리금속의 과산화물이 아니므로 주수소화가 가능합니다. 가열하면 KCl과 O2로 분해됩니다.',
+                keywords: ['산화성 고체', '냉각소화', '주수소화']
+            },
+            {
+                id: 'q16',
+                year: '2018 1회 기출복원',
+                category: '법령·지정수량',
+                question: '위험물 제조소등의 「옥내저장소」 설치 시 보유공지 너비를 결정하는 가장 큰 기준은 무엇이며, 지정수량 10배 이하인 일반 옥내저장소(내화구조)의 보유공지는 몇 m 이상인가?',
+                answer: '지정수량의 배수 / 1m 이상 (참고: 내화구조가 아닌 경우 2m 이상)',
+                explanation: '보유공지 기준(지정수량 10배 이하): 내화구조 1m 이상, 기타 2m 이상. (5배 이하일 때는 내화 0.5m, 기타 1m 이상)',
+                keywords: ['배수', '1m', '보유공지']
+            },
+            {
+                id: 'q17',
+                year: '2017 3회 기출복원',
+                category: '화학반응식',
+                question: '「벤젠(C6H6)」의 완전 연소 반응식을 쓰시오.',
+                answer: '2C6H6 + 15O2 → 12CO2 + 6H2O',
+                explanation: '벤젠은 제4류 제1석유류(비수용성, 지정수량 200L)로 방향족 탄화수소입니다. 완전연소 시 이산화탄소와 물이 생성되며, 불완전연소 시 다량의 검댕(그을음)을 발생시킵니다.',
+                keywords: ['C6H6', '15O2', '12CO2']
+            },
+            {
+                id: 'q18',
+                year: '2017 1회 기출복원',
+                category: '성질·소화방법',
+                question: '제2류 위험물 중 「적린(P)」과 제3류 위험물 중 「황린(P4)」의 가장 큰 화학적·보관상 차이점 2가지를 쓰시오.',
+                answer: '1. 황린은 자연발화성이 있어 물속에 보관하나, 적린은 공기 중에서 안정하여 건조하고 서늘한 곳에 보관한다.\n2. 황린은 맹독성이며 이황화탄소에 녹으나, 적린은 독성이 거의 없고 이황화탄소에 녹지 않는다.',
+                explanation: '적린(제2류 가연성 고체, 지정수량 100kg)과 황린(제3류 자연발화성 물질, 지정수량 20kg)은 동소체 관계이지만 성질이 판이하게 다르므로 실기 시험 최빈출 비교 문제입니다.',
+                keywords: ['물속', '자연발화성', '이황화탄소']
+            },
+            {
+                id: 'q19',
+                year: '2016 3회 기출복원',
+                category: '법령·지정수량',
+                question: '위험물 「운반용기」의 외부에 표시해야 하는 주의사항 중 제1류(알칼리금속 과산화물 제외), 제2류(철분·금속분·마그네슘 제외), 제4류 위험물에 해당하는 문구를 각각 쓰시오.',
+                answer: '제1류: 화기·충격주의 / 제2류: 화기주의 / 제4류: 화기엄금',
+                explanation: '제1류(알칼리금속 과산화물): 화기·충격주의 및 물기엄금 / 제2류(철분·금속분·마그네슘): 화기주의 및 물기엄금 / 제3류(금수성): 물기엄금 / 제5류: 화기엄금 및 충격주의',
+                keywords: ['화기·충격주의', '화기주의', '화기엄금']
+            },
+            {
+                id: 'q20',
+                year: '2016 1회 기출복원',
+                category: '화학반응식',
+                question: '제3류 위험물 「인화칼슘(Ca3P2)」이 물과 반응하여 발생하는 가스의 이름과 반응식을 쓰시오.',
+                answer: '포스핀(PH3, 인화수소) / Ca3P2 + 6H2O → 3Ca(OH)2 + 2PH3↑',
+                explanation: '인화칼슘(지정수량 300kg)은 물과 반응하여 맹독성이며 자연발화성이 있는 포스핀(PH3) 가스를 발생시킵니다.',
+                keywords: ['포스핀', 'PH3', 'Ca3P2']
+            }
+        ];
+
+        // --- 2. 앱 상태 및 LocalStorage 관리 ---
+        const DEFAULT_SETTINGS = {
+            darkMode: false,
+            showTimer: true,
+            autoShuffle: false,
+            autoShowExplain: false,
+            selectedCategory: '전체',
+            lockEnabled: true,
+            pinCode: '1234'
+        };
+
+        let state = {
+            activeTab: 'quiz',
+            currentIndex: 0,
+            currentList: [],
+            revealedAnswer: false,
+            timerSeconds: 0,
+            timerInterval: null,
+            pinBuffer: '',
+            settings: { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem('hazmat_settings')) || {}) },
+            progress: JSON.parse(localStorage.getItem('hazmat_progress')) || {
+                solved: {}, // { qId: 'correct' | 'wrong' }
+                wrongIds: []
+            },
+            customQuestions: JSON.parse(localStorage.getItem('hazmat_custom_questions')) || []
+        };
+
+        // 기본 문제 + JSON으로 추가한 문제 통합 반환
+        function getAllQuestions() {
+            return [...QUESTION_BANK, ...state.customQuestions];
+        }
+
+        // 초기화
+        window.onload = function() {
+            applyTheme();
+            checkLockStatus();
+            buildQuizList();
+            updateWrongBadge();
+            startTimer();
+            renderCurrentTab();
+        };
+
+        // --- 잠금 화면 제어 로직 ---
+        function checkLockStatus() {
+            const isUnlocked = sessionStorage.getItem('hazmat_unlocked') === 'true' || localStorage.getItem('hazmat_device_trusted') === 'true';
+            const lockEl = document.getElementById('lock-screen');
+            if (state.settings.lockEnabled && !isUnlocked) {
+                lockEl.classList.remove('hidden');
+            } else {
+                lockEl.classList.add('hidden');
+            }
+        }
+
+        function pressPin(num) {
+            if (state.pinBuffer.length >= 4) return;
+            state.pinBuffer += num;
+            updatePinDots();
+
+            if (state.pinBuffer.length === 4) {
+                setTimeout(() => {
+                    if (state.pinBuffer === state.settings.pinCode) {
+                        sessionStorage.setItem('hazmat_unlocked', 'true');
+                        localStorage.setItem('hazmat_device_trusted', 'true');
+                        document.getElementById('lock-screen').classList.add('hidden');
+                        state.pinBuffer = '';
+                        updatePinDots();
+                        showToast('잠금이 해제되었습니다.');
+                    } else {
+                        const sub = document.getElementById('lock-subtitle');
+                        sub.textContent = '비밀번호가 일치하지 않습니다. 다시 시도하세요.';
+                        sub.classList.add('text-rose-400');
+                        state.pinBuffer = '';
+                        updatePinDots();
+                    }
+                }, 120);
+            }
+        }
+
+        function deletePin() {
+            state.pinBuffer = state.pinBuffer.slice(0, -1);
+            updatePinDots();
+        }
+
+        function clearPin() {
+            state.pinBuffer = '';
+            updatePinDots();
+        }
+
+        function updatePinDots() {
+            const dots = document.getElementById('pin-dots').children;
+            for (let i = 0; i < 4; i++) {
+                if (i < state.pinBuffer.length) {
+                    dots[i].classList.add('bg-amber-400', 'border-amber-400', 'scale-110');
+                    dots[i].classList.remove('border-slate-500');
+                } else {
+                    dots[i].classList.remove('bg-amber-400', 'border-amber-400', 'scale-110');
+                    dots[i].classList.add('border-slate-500');
+                }
+            }
+        }
+
+        function lockNow() {
+            localStorage.removeItem('hazmat_device_trusted');
+            sessionStorage.removeItem('hazmat_unlocked');
+            state.pinBuffer = '';
+            updatePinDots();
+            document.getElementById('lock-subtitle').textContent = '비밀번호 4자리를 입력하세요';
+            document.getElementById('lock-subtitle').classList.remove('text-rose-400');
+            document.getElementById('lock-screen').classList.remove('hidden');
+        }
+
+        function openPinModal() {
+            document.getElementById('new-pin-input').value = '';
+            document.getElementById('pin-change-modal').classList.remove('hidden');
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-change-modal').classList.add('hidden');
+        }
+
+        function saveNewPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (!/^\d{4}$/.test(val)) {
+                showToast('4자리 숫자만 입력할 수 있습니다.');
+                return;
+            }
+            state.settings.pinCode = val;
+            saveState();
+            closePinModal();
+            showToast('새 비밀번호가 저장되었습니다.');
+        }
+
+        function saveState() {
+            localStorage.setItem('hazmat_settings', JSON.stringify(state.settings));
+            localStorage.setItem('hazmat_progress', JSON.stringify(state.progress));
+            localStorage.setItem('hazmat_custom_questions', JSON.stringify(state.customQuestions));
+            updateWrongBadge();
+        }
+
+        function applyTheme() {
+            if (state.settings.darkMode) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const timerBadge = document.getElementById('timer-badge');
+            if (state.settings.showTimer) {
+                timerBadge.classList.remove('hidden');
+                timerBadge.classList.add('flex');
+            } else {
+                timerBadge.classList.add('hidden');
+                timerBadge.classList.remove('flex');
+            }
+        }
+
+        function buildQuizList() {
+            let list = [...getAllQuestions()];
+            if (state.settings.selectedCategory !== '전체') {
+                list = list.filter(q => q.category === state.settings.selectedCategory);
+            }
+            if (state.settings.autoShuffle) {
+                list.sort(() => Math.random() - 0.5);
+            }
+            state.currentList = list;
+            state.currentIndex = 0;
+            state.revealedAnswer = state.settings.autoShowExplain;
+        }
+
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.activeTab === 'quiz' && state.settings.showTimer) {
+                    state.timerSeconds++;
+                    const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+                    const secs = String(state.timerSeconds % 60).padStart(2, '0');
+                    const display = document.getElementById('timer-display');
+                    if (display) display.textContent = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+
+        function updateWrongBadge() {
+            const badge = document.getElementById('wrong-badge');
+            const count = state.progress.wrongIds.length;
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // 토스트 알림 (alert 대체)
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 1800);
+        }
+
+        // 확인 모달 (confirm 대체)
+        let modalCallback = null;
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            modalCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            document.getElementById('modal-confirm-btn').onclick = () => {
+                if (modalCallback) modalCallback();
+                closeModal();
+            };
+        }
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            modalCallback = null;
+        }
+
+        // --- 3. 탭 전환 및 렌더링 ---
+        function switchTab(tab) {
+            state.activeTab = tab;
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'dark:text-blue-400');
+                btn.classList.add('text-slate-400', 'dark:text-slate-500');
+            });
+            const activeBtn = document.getElementById(`nav-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400', 'dark:text-slate-500');
+                activeBtn.classList.add('text-blue-600', 'dark:text-blue-400');
+            }
+            renderCurrentTab();
+        }
+
+        function renderCurrentTab() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = '';
+            if (state.activeTab === 'quiz') renderQuizView(main);
+            else if (state.activeTab === 'wrong') renderWrongView(main);
+            else if (state.activeTab === 'stats') renderStatsView(main);
+            else if (state.activeTab === 'settings') renderSettingsView(main);
+        }
+
+        // [뷰 1] 문제풀기 화면
+        function renderQuizView(container) {
+            if (state.currentList.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-20 text-center">
+                        <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-sm text-slate-500">선택한 카테고리에 문제가 없습니다.</p>
+                        <button onclick="setCategory('전체')" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">전체 문제 보기</button>
+                    </div>`;
+                return;
+            }
+
+            const q = state.currentList[state.currentIndex];
+            const progressPct = ((state.currentIndex + 1) / state.currentList.length) * 100;
+            const isWrong = state.progress.wrongIds.includes(q.id);
+            const status = state.progress.solved[q.id];
+
+            // 과목 필터 칩
+            const categories = ['전체', '법령·지정수량', '화학반응식', '성질·소화방법'];
+            const chipsHtml = categories.map(cat => `
+                <button onclick="setCategory('${cat}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.settings.selectedCategory === cat ? 'bg-slate-800 dark:bg-blue-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="fade-in space-y-4">
+                    <!-- 과목 필터 푸쉬 버튼 -->
+                    <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+                        ${chipsHtml}
+                    </div>
+
+                    <!-- 진행률 바 -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            <span>문제 ${state.currentIndex + 1} / ${state.currentList.length}</span>
+                            <span class="text-amber-600 dark:text-amber-400">${q.year}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 문제 카드 -->
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-[11px] font-bold">
+                                ${q.category}
+                            </span>
+                            <button onclick="toggleWrong('${q.id}')" class="w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isWrong ? 'bg-rose-50 dark:bg-rose-900/30 text-rose-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
+                                <i class="${isWrong ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                            </button>
+                        </div>
+
+                        <p class="text-[15px] font-medium leading-relaxed text-slate-800 dark:text-slate-100">
+                            ${q.question}
+                        </p>
+
+                        <!-- 직접 써보기 메모장 (실기 대비) -->
+                        <div>
+                            <textarea id="user-note" rows="2" placeholder="여기에 답안을 먼저 적어보거나 머릿속으로 떠올려보세요..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
+                        </div>
+
+                        <!-- 정답 확인 푸쉬 버튼 -->
+                        <button onclick="toggleAnswer()" class="w-full py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${state.revealedAnswer ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200' : 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20'}">
+                            <i class="fa-solid ${state.revealedAnswer ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                            ${state.revealedAnswer ? '정답 및 해설 숨기기' : '정답 및 해설 확인하기'}
+                        </button>
+
+                        <!-- 정답 및 해설 영역 -->
+                        ${state.revealedAnswer ? `
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3 fade-in">
+                                <div class="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50 rounded-xl p-3.5">
+                                    <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">모범 답안</div>
+                                    <div class="text-sm font-bold text-emerald-900 dark:text-emerald-100">${q.answer}</div>
+                                </div>
+                                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3.5">
+                                    <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">핵심 해설</div>
+                                    <div class="text-xs leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">${q.explanation}</div>
+                                </div>
+
+                                <!-- 자기채점 버튼 -->
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <button onclick="markQuestion('${q.id}', 'correct')" class="py-2.5 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${status === 'correct' ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white dark:bg-slate-800 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400'}">
+                                        <i class="fa-solid fa-circle-check"></i> 알겠음 (정답)
+                                    </button>
+                                    <button onclick="markQuestion('${q.id}', 'wrong')" class="py-2.5 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${status === 'wrong' ? 'bg-rose-500 text-white border-rose-500' : 'bg-white dark:bg-slate-800 border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400'}">
+                                        <i class="fa-solid fa-circle-xmark"></i> 헷갈림 (오답저장)
+                                    </button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- 이전 / 다음 네비게이션 버튼 -->
+                    <div class="flex gap-3 pt-1">
+                        <button onclick="prevQuestion()" ${state.currentIndex === 0 ? 'disabled' : ''} class="flex-1 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold disabled:opacity-40 active:scale-95 transition-transform">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> 이전
+                        </button>
+                        <button onclick="nextQuestion()" ${state.currentIndex === state.currentList.length - 1 ? 'disabled' : ''} class="flex-1 py-3 rounded-xl bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-bold disabled:opacity-40 active:scale-95 transition-transform">
+                            다음 <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // [뷰 2] 오답노트 화면
+        function renderWrongView(container) {
+            const wrongQuestions = getAllQuestions().filter(q => state.progress.wrongIds.includes(q.id));
+
+            if (wrongQuestions.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-24 text-center fade-in">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
+                            <i class="fa-regular fa-face-smile text-3xl text-slate-400"></i>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">오답노트가 비어 있습니다</h3>
+                        <p class="text-xs text-slate-500">문제를 풀며 헷갈리는 문제를 북마크하거나<br>'헷갈림'으로 표시하면 여기에 저장됩니다.</p>
+                    </div>`;
+                return;
+            }
+
+            const itemsHtml = wrongQuestions.map(q => `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+                    <div class="flex justify-between items-center">
+                        <span class="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-[10px] font-bold">${q.category}</span>
+                        <button onclick="removeWrong('${q.id}')" class="text-xs text-slate-400 hover:text-rose-500">
+                            <i class="fa-solid fa-trash-can"></i> 삭제
+                        </button>
+                    </div>
+                    <p class="text-sm font-semibold leading-snug">${q.question}</p>
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3 text-xs space-y-1">
+                        <div class="font-bold text-emerald-600 dark:text-emerald-400">답: ${q.answer}</div>
+                        <div class="text-slate-600 dark:text-slate-300 leading-relaxed">${q.explanation}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="fade-in space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold">오답노트 (${wrongQuestions.length}문제)</h2>
+                        <button onclick="practiceWrongOnly()" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-bold shadow-sm">
+                            오답만 다시 풀기
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        ${itemsHtml}
+                    </div>
+                </div>`;
+        }
+
+        // [뷰 3] 학습통계 화면
+        function renderStatsView(container) {
+            const allQuestions = getAllQuestions();
+            const total = allQuestions.length;
+            const solvedIds = Object.keys(state.progress.solved);
+            const correctCount = solvedIds.filter(id => state.progress.solved[id] === 'correct').length;
+            const wrongCount = solvedIds.filter(id => state.progress.solved[id] === 'wrong').length;
+            const pct = total > 0 ? Math.round((solvedIds.length / total) * 100) : 0;
+
+            container.innerHTML = `
+                <div class="fade-in space-y-4">
+                    <h2 class="text-base font-bold">나의 학습 통계</h2>
+
+                    <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg">
+                        <div class="text-xs opacity-80 mb-1">전체 진도율</div>
+                        <div class="text-3xl font-bold mb-3">${pct}%</div>
+                        <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                            <div class="h-full bg-white rounded-full transition-all" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="text-[11px] opacity-80 mt-2">총 ${total}문제 중 ${solvedIds.length}문제 학습 완료</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-center">
+                            <div class="text-xs text-slate-500 mb-1">알겠음 (정답)</div>
+                            <div class="text-2xl font-bold text-emerald-500">${correctCount}</div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-center">
+                            <div class="text-xs text-slate-500 mb-1">오답노트 보관</div>
+                            <div class="text-2xl font-bold text-rose-500">${state.progress.wrongIds.length}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                        <h3 class="text-xs font-bold text-slate-500">출제 영역별 현황</h3>
+                        ${['법령·지정수량', '화학반응식', '성질·소화방법'].map(cat => {
+                            const catTotal = allQuestions.filter(q => q.category === cat).length;
+                            const catDone = allQuestions.filter(q => q.category === cat && state.progress.solved[q.id]).length;
+                            const barPct = catTotal > 0 ? (catDone / catTotal) * 100 : 0;
+                            return `
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-xs font-medium">
+                                        <span>${cat}</span>
+                                        <span class="text-slate-400">${catDone} / ${catTotal}</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber-500 rounded-full" style="width: ${barPct}%"></div>
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                </div>`;
+        }
+
+        // [뷰 4] 세부설정 화면 (토글 스위치 UI)
+        function renderSettingsView(container) {
+            container.innerHTML = `
+                <div class="fade-in space-y-4">
+                    <h2 class="text-base font-bold">앱 세부 설정</h2>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
+                        
+                        ${renderToggleItem('darkMode', '다크 모드', '야간 학습 시 눈의 피로를 줄여줍니다.', state.settings.darkMode)}
+                        ${renderToggleItem('showTimer', '풀이 타이머 표시', '상단에 학습 경과 시간을 표시합니다.', state.settings.showTimer)}
+                        ${renderToggleItem('autoShuffle', '문제 랜덤 섞기', '필터 변경 시 문제 순서를 무작위로 섞습니다.', state.settings.autoShuffle)}
+                        ${renderToggleItem('autoShowExplain', '정답·해설 바로 보기', '문제를 넘길 때 해설을 미리 펼쳐둡니다.', state.settings.autoShowExplain)}
+                        ${renderToggleItem('lockEnabled', '비밀번호 잠금 사용', '타인의 무단 열람을 방지합니다.', state.settings.lockEnabled)}
+
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
+                        <h3 class="text-xs font-bold text-slate-500">보안 및 잠금</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openPinModal()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-key"></i> 비밀번호 변경
+                            </button>
+                            <button onclick="lockNow()" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-lock"></i> 지금 화면 잠그기
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold text-slate-500">기출문제 JSON 관리</h3>
+                            <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400">총 ${getAllQuestions().length}문제 (추가 ${state.customQuestions.length})</span>
+                        </div>
+                        <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" onchange="handleJsonUpload(event)">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="document.getElementById('json-file-input').click()" class="py-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-import"></i> JSON 불러오기
+                            </button>
+                            <button onclick="exportQuestionsJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-export"></i> 전체 백업(.json)
+                            </button>
+                        </div>
+                        ${state.customQuestions.length > 0 ? `
+                            <button onclick="clearCustomQuestionsConfirm()" class="w-full py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] font-semibold">
+                                추가한 JSON 문제만 비우기 (${state.customQuestions.length}개)
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                        <h3 class="text-xs font-bold text-slate-500">데이터 관리</h3>
+                        <button onclick="resetProgressConfirm()" class="w-full py-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 text-sm font-bold flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> 학습 기록 및 오답노트 초기화
+                        </button>
+                    </div>
+
+                    <p class="text-[11px] text-center text-slate-400 pt-2">
+                        스마트폰 브라우저 메뉴 → <b>'홈 화면에 추가'</b>를 누르시면<br>실제 모바일 앱 아이콘으로 설치되어 오프라인에서도 실행됩니다.
+                    </p>
+                </div>`;
+        }
+
+        function renderToggleItem(key, title, desc, checked) {
+            return `
+                <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <div class="text-sm font-semibold">${title}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">${desc}</div>
+                    </div>
+                    <button onclick="toggleSetting('${key}')" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${checked ? 'bg-blue-600' : 'bg-slate-200 dark:bg-slate-700'}">
+                        <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${checked ? 'translate-x-5' : 'translate-x-0'}"></span>
+                    </button>
+                </div>`;
+        }
+
+        // --- 4. 인터랙션 핸들러 ---
+        function setCategory(cat) {
+            state.settings.selectedCategory = cat;
+            saveState();
+            buildQuizList();
+            renderCurrentTab();
+        }
+
+        function toggleAnswer() {
+            state.revealedAnswer = !state.revealedAnswer;
+            renderCurrentTab();
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                state.revealedAnswer = state.settings.autoShowExplain;
+                renderCurrentTab();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.currentList.length - 1) {
+                state.currentIndex++;
+                state.revealedAnswer = state.settings.autoShowExplain;
+                renderCurrentTab();
+            }
+        }
+
+        function markQuestion(id, status) {
+            state.progress.solved[id] = status;
+            if (status === 'wrong') {
+                if (!state.progress.wrongIds.includes(id)) state.progress.wrongIds.push(id);
+                showToast('오답노트에 자동 저장되었습니다.');
+            } else {
+                showToast('정답으로 기록되었습니다.');
+            }
+            saveState();
+            renderCurrentTab();
+        }
+
+        function toggleWrong(id) {
+            const idx = state.progress.wrongIds.indexOf(id);
+            if (idx > -1) {
+                state.progress.wrongIds.splice(idx, 1);
+                showToast('오답노트에서 제거되었습니다.');
+            } else {
+                state.progress.wrongIds.push(id);
+                showToast('오답노트에 추가되었습니다.');
+            }
+            saveState();
+            renderCurrentTab();
+        }
+
+        function removeWrong(id) {
+            state.progress.wrongIds = state.progress.wrongIds.filter(item => item !== id);
+            saveState();
+            renderCurrentTab();
+            showToast('오답노트에서 삭제했습니다.');
+        }
+
+        function practiceWrongOnly() {
+            const wrongList = getAllQuestions().filter(q => state.progress.wrongIds.includes(q.id));
+            if (wrongList.length === 0) return;
+            state.currentList = wrongList;
+            state.currentIndex = 0;
+            state.revealedAnswer = false;
+            switchTab('quiz');
+            showToast('오답 문제 집중 학습 모드로 전환합니다.');
+        }
+
+        // JSON 파일 업로드 및 누적 추가
+        function handleJsonUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const items = Array.isArray(parsed) ? parsed : [parsed];
+                    const existingIds = new Set(getAllQuestions().map(q => q.id));
+                    let addedCount = 0;
+
+                    items.forEach((item, idx) => {
+                        if (!item || !item.question || !item.answer) return;
+                        const newId = item.id || `custom_${Date.now()}_${idx}`;
+                        if (!existingIds.has(newId)) {
+                            state.customQuestions.push({
+                                id: newId,
+                                year: item.year || '추가 기출문제',
+                                category: item.category || '법령·지정수량',
+                                question: item.question,
+                                answer: item.answer,
+                                explanation: item.explanation || '',
+                                keywords: Array.isArray(item.keywords) ? item.keywords : []
+                            });
+                            existingIds.add(newId);
+                            addedCount++;
+                        }
+                    });
+
+                    if (addedCount > 0) {
+                        saveState();
+                        buildQuizList();
+                        renderCurrentTab();
+                        showToast(`${addedCount}문제가 성공적으로 추가되었습니다!`);
+                    } else {
+                        showToast('새로 추가할 문제가 없거나 중복된 항목입니다.');
+                    }
+                } catch (err) {
+                    showToast('올바른 JSON 파일 형식이 아닙니다.');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        // 전체 문제 JSON 파일로 내보내기(백업)
+        function exportQuestionsJson() {
+            const dataStr = JSON.stringify(getAllQuestions(), null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hazmat_questions_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('전체 문제 JSON 파일을 다운로드했습니다.');
+        }
+
+        function clearCustomQuestionsConfirm() {
+            openConfirmModal(
+                '추가 문제 삭제',
+                'JSON으로 불러온 추가 문제만 삭제하시겠습니까? (기본 20문제는 유지됩니다)',
+                () => {
+                    state.customQuestions = [];
+                    saveState();
+                    buildQuizList();
+                    renderCurrentTab();
+                    showToast('추가된 JSON 문제를 모두 삭제했습니다.');
+                }
+            );
+        }
+
+        function toggleSetting(key) {
+            state.settings[key] = !state.settings[key];
+            saveState();
+            applyTheme();
+            if (key === 'autoShuffle') buildQuizList();
+            renderCurrentTab();
+        }
+
+        function resetProgressConfirm() {
+            openConfirmModal(
+                '기록 초기화',
+                '저장된 모든 풀이 기록과 오답노트가 삭제됩니다. 계속하시겠습니까?',
+                () => {
+                    state.progress = { solved: {}, wrongIds: [] };
+                    state.timerSeconds = 0;
+                    saveState();
+                    renderCurrentTab();
+                    showToast('모든 학습 기록이 초기화되었습니다.');
+                }
+            );
+        }
+    </script>
+</body>
+</html>
